@@ -73,6 +73,42 @@ Yth. Bapak/Ibu, kami menerima laporan bahwa daftar pekerjaan di Portal Operasion
 ### Jawaban 1: Penambahan Pada Table Triage IT-01 dan urutan penaganan
 
 IT-01 sudah ditambahkan di tabel triage di atas.
+
 **Urutan Penanganan:**
 1. Eskalasi portal (P1) dilakukan lebih dulu, tanpa menunggu akar penyebab (R02).
 2. IT-01 didelegasikan ke IT office/network. Intern hanya melindungi dokumen pengguna dan mendokumentasikan, sehingga PC-A tidak menunda eskalasi portal.
+
+### Jawaban 2: Hipotesis dan langkah pemeriksaan
+
+Hipotesis 1: PC-A memakai DNS `10.20.0.99` yang tidak merespons, sehingga nama intranet tidak dapat diresolusi.
+- Bukti pendukung: N01 (DNS `.99`, padahal DNS resmi `.53` menurut R07), N03 (query ke `.99` timeout, ke `.53` berhasil), N04 (PC-B memakai `.53` dan normal), N05 (`ERR_NAME_NOT_RESOLVED`).
+- Batas kesimpulan: ping gateway dan TCP 443 berhasil (N02), jadi jaringan dasar tampak normal. Itu bukan bukti layanan pulih (R08).
+
+Hipotesis 2: Nilai `.99` berasal dari pengaturan manual di PC-A, atau diberikan oleh DHCP/kebijakan terkelola.
+- Batas kesimpulan: asal konfigurasi belum tersedia (N01, R07), jadi sumbernya belum diketahui dan menentukan cara memperbaiki.
+
+**Langkah pemeriksaan (maksimal 4):**
+
+**Langkah 1: IT office melihat properti adapter PC-A (hanya baca), setelah pengguna menyimpan dokumen.**
+- Tujuan: cek apakah DNS diset manual atau otomatis.
+- Prediksi: DNS manual `.99` mendukung pengaturan lokal. "Otomatis" tetapi tetap `.99` menunjuk ke DHCP/kebijakan.
+- Izin: PIC klien dan IT office.
+- Risiko: rendah.
+
+**Langkah 2: IT office meninjau opsi DNS di DHCP (10.20.0.2) dan lease PC-A (hanya baca).**
+- Tujuan: cek sumber DNS.
+- Prediksi: opsi DNS `.99` berarti sumber DHCP. Opsi `.53` berarti PC-A menyimpang secara lokal.
+- Izin: IT office/network.
+- Risiko: rendah.
+
+**Langkah 3: Tanyakan riwayat perubahan sekitar 08:55 (perubahan, aplikasi, kebijakan).**
+- Tujuan: cari pemicu waktu gangguan.
+- Prediksi: ada perubahan sekitar 08:55 mendukung. Tidak ada riwayat berarti sumber tetap belum diketahui.
+- Izin: IT office.
+- Risiko: rendah.
+
+**Langkah 4: Tanya PIC apakah perangkat lain selain PC-B terdampak.**
+- Tujuan: bedakan masalah lokal dari masalah DHCP yang luas.
+- Prediksi: hanya PC-A terdampak mendukung masalah lokal. Banyak perangkat terdampak mengarah ke DHCP/DNS.
+- Izin: PIC klien.
+- Risiko: rendah.
