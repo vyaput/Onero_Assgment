@@ -112,3 +112,17 @@ Hipotesis 2: Nilai `.99` berasal dari pengaturan manual di PC-A, atau diberikan 
 - Prediksi: hanya PC-A terdampak mendukung masalah lokal. Banyak perangkat terdampak mengarah ke DHCP/DNS.
 - Izin: PIC klien.
 - Risiko: rendah.
+
+### Jawaban 3: Opsi pemulihan bersyarat
+
+- Persetujuan: PIC klien dan otoritas IT office (R05).
+- Baseline sebelum perubahan: catat `ipconfig /all` PC-A (DHCP aktif, DNS `.99`) dan tangkapan layar properti adapter.
+- Tindakan: setelah sumber diketahui, IT office mengembalikan DNS PC-A ke konfigurasi managed/DHCP atau `10.20.0.53` sesuai SOP. DNS publik tidak dipakai, karena belum disetujui dan belum tentu menyelesaikan nama internal (R07).
+- Jika gagal: kembalikan pengaturan adapter ke baseline tercatat dan serahkan ke IT office.
+- Validasi bersama pengguna: setelah dokumen tersimpan, buka intranet dan webmail dari PC-A, lalu pengguna mengonfirmasi.
+- Beda dengan pemulihan portal: pemulihan PC-A hanya untuk satu perangkat dan divalidasi oleh pengguna. Portal divalidasi lewat probe dua lokasi, log pool, dan konfirmasi PIC.
+- Restart router tidak diperlukan: router bersama bukan kewenangan intern, ping gateway berhasil, dan PC-B normal.
+
+### Jawaban 4: Draft respons pengguna
+
+Terima kasih atas laporannya. PC-A tampak memakai alamat DNS yang berbeda dari komputer di sebelahnya, sehingga nama intranet tidak dikenali. Ini masih dugaan yang perlu dipastikan IT. Router belum perlu direstart. Mohon simpan dokumen Word Anda sekarang dan jangan mematikan komputer. Kami butuh izin Anda dan PIC agar IT office dapat memeriksa pengaturan jaringan PC-A. Perubahan baru dilakukan setelah disetujui dan dicatat, lalu kita cek bersama.
