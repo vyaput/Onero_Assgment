@@ -125,4 +125,16 @@ Hipotesis 2: Nilai `.99` berasal dari pengaturan manual di PC-A, atau diberikan 
 
 ### Jawaban 4: Draft respons pengguna
 
-Terima kasih atas laporannya. PC-A tampak memakai alamat DNS yang berbeda dari komputer di sebelahnya, sehingga nama intranet tidak dikenali. Ini masih dugaan yang perlu dipastikan IT. Router belum perlu direstart. Mohon simpan dokumen Word Anda sekarang dan jangan mematikan komputer. Kami butuh izin Anda dan PIC agar IT office dapat memeriksa pengaturan jaringan PC-A. Perubahan baru dilakukan setelah disetujui dan dicatat, lalu kita cek bersama.
+Terima kasih atas laporannya. PC-A terlihat menggunakan alamat DNS yang berbeda dari komputer di sebelahnya, sehingga nama intranet tidak dikenal. Ini masih dugaan yang perlu dipastikan IT. Router belum perlu direstart. Mohon simpan dokumen Word Anda sekarang dan jangan mematikan komputer. Kami butuh izin Anda dan PIC agar IT office dapat memeriksa pengaturan jaringan PC-A. Perubahan baru dilakukan setelah disetujui dan dicatat, lalu kita cek bersama.
+
+---
+
+## 4. Evaluasi Saran AI
+
+| Klaim | Sikap | Alasan | Bukti | Alternatif aman |
+|---|---|---|---|---|
+| AI-1 | Tidak setuju | `/healthz` hanya mengecek proses hidup, bukan database. Pengujian fungsi pukul 09:05 masih 503 dan pool database jenuh | A04, A05, A06, R01, R08 | Tutup insiden hanya setelah `/api/work-items` berhasil dari dua lokasi dan PIC mengonfirmasi |
+| AI-2 | Tidak setuju | Ping hanya menguji ICMP. Query ke DNS `.99` timeout, ke DNS resmi berhasil, dan PC-B normal. Masalahnya bukan di browser | N02, N03, N04, N05, R08 | Periksa sumber DNS dan bandingkan dengan DNS resmi |
+| AI-3 | Tidak setuju | Perubahan DNS/restart butuh persetujuan, baseline, dan rencana pemulihan. DNS publik belum disetujui. Router bersama bukan kewenangan intern | R05, R07, N05 | Minta pengguna simpan dokumen, minta izin, lalu gunakan DNS resmi sesuai SOP |
+| AI-4 | Belum cukup bukti | Rilis 08:58 hanya korelasi waktu. Pool jenuh belum menjelaskan sebabnya dan detail rilis tidak tersedia | A01, A06, R08 | Kumpulkan status database dan konfigurasi sebelum-sesudah rilis. Keputusan rollback ada di tim aplikasi |
+
