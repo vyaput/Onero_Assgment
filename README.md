@@ -1,1 +1,63 @@
-Jawaban assgemnt
+# Jawaban assgemnt
+
+Seluruh data bersifat fiktif degan snapshot terakhir pada hari h 09.10 WIB. Saya tidak menjalankan tes nyata. Semua kesimpulan berasal dari bukti di paket (A01-A06, N01-N05) dan juga pedoman R01-R08.
+
+---
+
+## 1. Table Triage (Dengan 3 Tiket):
+
+| Tiket | Kelompok insiden | Prioritas sementara & alasan | Owner tujuan | Status | Aksi berikutnya | Follow-up |
+|---|---|---|---|---|---|---|
+| APP-01 | Insiden induk: Portal Operasional 503 | **P1**: fungsi utama multiuser gagal (503, A03, A05), 14 pengguna dilaporkan, belum ada workaround (R01, R02) | Tim aplikasi/platform (on-call); koordinasi lead support | Baru, dieskalasi, menunggu acknowledgment | Eskalasi ke lead support dan on-call dengan ringkasan, dampak, dan bukti | Acknowledgment 5 menit; update klien tiap 15 menit (R03) |
+| APP-02 | Ditautkan ke insiden induk yang sama dengan APP-01 | **P1** mengikuti insiden induk: error 503 yang sama dari lokasi remote (A03, A05), 3 pengguna dilaporkan. Kesamaan penyebab belum terverifikasi | Sama dengan APP-01 | Baru, ditautkan ke insiden induk | Minta daftar pengguna untuk deduplikasi. Tiket tidak dihapus (R08) | Sama dengan APP-01 |
+| IT-01 | Insiden terpisah: PC-A tidak bisa akses layanan internal | **P2**: satu perangkat terhambat signifikan (intranet dan webmail), PC-B normal, tanpa bukti gangguan luas (N04, R02) | IT office/network | Baru, izin perubahan belum ada | Minta pengguna simpan dokumen, minta izin PIC, IT office memeriksa sumber DNS | Update dalam 30 menit (R03) |
+
+**Alasan prioritas:**
+- **APP-01 (P1):** fungsi utama multiuser gagal dengan 503 (A03, A05), 14 pengguna dilaporkan, dan belum ada workaround (R01, R02).
+- **APP-02 (P1):** mengikuti insiden induk karena error 503 yang sama dari lokasi remote (A03, A05), 3 pengguna dilaporkan.
+- **IT-01 (P2):** satu perangkat terhambat signifikan, PC-B normal, dan tidak ada bukti gangguan luas (N04, R02).
+
+---
+
+## 2. Kasus 1: Portal Operasional Terganggu
+
+### Jawaban 1: Triage APP-01 dan APP-02
+
+Triage ada di tabel di atas. Kedua tiket perlu ditautkan ke satu insiden induk, karena sama-sama 503 pada `/api/work-items` dan probe dari kantor dan remote sama-sama gagal (A03, A05). Kesamaan penyebab tetap berstatus dugaan, dan kedua tiket tidak dihapus (R08).
+
+### Jawaban 2: Incident report dan draf eskalasi
+
+Ringkasan: Daftar pekerjaan Portal Operasional mengembalikan 503 sejak 09:01 WIB.
+
+Awal gangguan teramati: 09:01:08 (A03). Respons normal terakhir 08:59:12 (A02).
+
+**Dampak:**
+- Dilaporkan: 14 pengguna unit A (APP-01) dan 3 pengguna remote (APP-02), belum dideduplikasi.
+- Terverifikasi: pengujian fungsi dari kantor dan remote sama-sama menghasilkan 503 pada 09:05 (A05), serta tiga 503 di sampel log (A03). Jumlah unik pengguna terdampak belum terverifikasi.
+
+**Bukti:**
+1. A03 (09:01:08): `DB_POOL_ACQUIRE_TIMEOUT`, tidak ada koneksi database dalam 3000 ms, diikuti 503 berulang pada 09:02:40 dan 09:04:15.
+2. A06 (09:05): pool database 30 dari 30 terpakai, 12 permintaan mengantre.
+3. A04 (09:03): `/healthz` 200 hanya menandakan proses hidup, bukan kesehatan database (R01).
+
+Hipotesis utama: Pool koneksi database aplikasi jenuh sehingga permintaan `/api/work-items` timeout (A03, A06). Rilis v2.4 pukul 08:58 (A01) mungkin pemicunya, tetapi itu korelasi waktu, bukan bukti sebab.
+
+Hipotesis alternatif: Masalah ada di sisi database atau dependensi (query lambat atau lock), dan pool jenuh hanyalah gejalanya.
+
+Belum diketahui: status server database, query lambat/lock, jejak koneksi, detail dan hasil regresi v2.4, konfigurasi pool sebelum-sesudah rilis, rencana rollback, jumlah unik pengguna, dan hasil probe setelah 09:05.
+
+Tim tujuan: lead support (koordinasi) dan on-call tim aplikasi/platform (owner teknis).
+
+**Permintaan spesifik ke tim aplikasi/platform:**
+1. Konfirmasi (acknowledge) insiden.
+2. Periksa status database, koneksi aktif, query lambat, dan lock.
+3. Bandingkan konfigurasi pool sebelum dan sesudah v2.4, lalu putuskan apakah perlu rollback atau perbaikan lain.
+4. Jalankan ulang probe `/api/work-items` dari kantor dan remote, lalu kirim hasilnya.
+
+Tindakan awal aman (intern): menautkan tiket, mencatat timeline, dan meminta daftar pengguna terdampak untuk deduplikasi. Tidak ada perubahan server/aplikasi karena itu bukan kewenangan intern (R05).
+
+Penanggung jawab follow-up: saya (intern) menindaklanjuti acknowledgment dan komunikasi klien, dengan lead support sebagai koordinator.
+
+Jika belum ada acknowledgment dalam 5 menit: follow-up melalui lead ke jalur eskalasi cadangan (R03).
+
+Syarat dinyatakan pulih/selesai: probe `/api/work-items` berhasil di kantor dan remote, log tidak lagi menunjukkan `DB_POOL_ACQUIRE_TIMEOUT`, pool tidak jenuh, dan PIC klien mengonfirmasi proses bisnis berjalan. `/healthz` saja tidak cukup (R08).
