@@ -61,3 +61,18 @@ Penanggung jawab follow-up: saya (intern) menindaklanjuti acknowledgment dan kom
 Jika belum ada acknowledgment dalam 5 menit: follow-up melalui lead ke jalur eskalasi cadangan (R03).
 
 Syarat dinyatakan pulih/selesai: probe `/api/work-items` berhasil di kantor dan remote, log tidak lagi menunjukkan `DB_POOL_ACQUIRE_TIMEOUT`, pool tidak jenuh, dan PIC klien mengonfirmasi proses bisnis berjalan. `/healthz` saja tidak cukup (R08).
+
+### Jawaban 3: Draf update ke klien
+
+Yth. Bapak/Ibu, kami menerima laporan bahwa daftar pekerjaan di Portal Operasional tidak dapat dibuka (error 503) sejak sekitar pukul 09.01 WIB. Laporan dari unit A dan unit B kami tautkan dalam satu insiden untuk dipantau bersama. Insiden sudah kami eskalasi ke tim aplikasi. Penyebab dan estimasi pemulihan belum dapat dipastikan, dan belum ada workaround yang terkonfirmasi. Mohon bantuan daftar pengguna terdampak. Update berikutnya kami kirim paling lambat 15 menit lagi.
+
+---
+
+## 3. Kasus 2: Komputer Tidak Dapat Mengakses Layanan Internal
+
+### Jawaban 1: Penambahan Pada Table Triage IT-01 dan urutan penaganan
+
+IT-01 sudah ditambahkan di tabel triage di atas.
+**Urutan Penanganan:**
+1. Eskalasi portal (P1) dilakukan lebih dulu, tanpa menunggu akar penyebab (R02).
+2. IT-01 didelegasikan ke IT office/network. Intern hanya melindungi dokumen pengguna dan mendokumentasikan, sehingga PC-A tidak menunda eskalasi portal.
