@@ -138,3 +138,6 @@ Terima kasih atas laporannya. PC-A terlihat menggunakan alamat DNS yang berbeda 
 | AI-3 | Tidak setuju | Perubahan DNS/restart butuh persetujuan, baseline, dan rencana pemulihan. DNS publik belum disetujui. Router bersama bukan kewenangan intern | R05, R07, N05 | Minta pengguna simpan dokumen, minta izin, lalu gunakan DNS resmi sesuai SOP |
 | AI-4 | Belum cukup bukti | Rilis 08:58 hanya korelasi waktu. Pool jenuh belum menjelaskan sebabnya dan detail rilis tidak tersedia | A01, A06, R08 | Kumpulkan status database dan konfigurasi sebelum-sesudah rilis. Keputusan rollback ada di tim aplikasi |
 
+---
+## 5. Deklarasi Penggunaan AI
+Saya menggunakan Claude untuk membantu memahami soal yang di beri dan cara alur pengerjannya.
