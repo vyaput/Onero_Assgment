@@ -140,4 +140,4 @@ Terima kasih atas laporannya. PC-A terlihat menggunakan alamat DNS yang berbeda 
 
 ---
 ## 5. Deklarasi Penggunaan AI
-Saya menggunakan Claude untuk membantu memahami soal yang di beri dan cara alur pengerjannya.
+Saya menggunakan Claude untuk membantu memahami soal yang di beri, cara alur pengerjannya, dan Evaluasi saran Ai.
